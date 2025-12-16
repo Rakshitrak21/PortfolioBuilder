@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Freelancer</title>
+</head>
+<body>
+    <nav class="freelance-nav">
+        <div class="nav-logo">{{ name }}</div>
+        <ul class="nav-list">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Hire Me</a></li>
+        </ul>
+    </nav>
+
+    <section class="freelance-hero" id="hero">
+        <div class="hero-wrapper">
+            <h1 class="hero-name">I'm {{ name }}</h1>
+            <h2 class="hero-role">{{ title }}</h2>
+            <p class="hero-desc">{{ bio }}</p>
+            <a href="#contact" class="cta-button">Let's Work Together →</a>
+        </div>
+    </section>
+
+    {% if skills %}
+    <section class="services-section" id="services">
+        <h2 class="section-header">What I Offer</h2>
+        <div class="services-grid">
+            {% for skill in skills %}
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>{{ skill }}</h3>
+                <p>Expert-level services in {{ skill }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if projects %}
+    <section class="portfolio-section" id="portfolio">
+        <h2 class="section-header">Recent Work</h2>
+        <div class="portfolio-grid">
+            {% for project in projects %}
+            <div class="portfolio-item">
+                {% if project.image %}
+                <img src="{{ project.image }}" alt="{{ project.title }}">
+                {% else %}
+                <div class="portfolio-img-placeholder">💼</div>
+                {% endif %}
+                <div class="portfolio-info">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description }}</p>
+                    {% if project.link or project.github %}
+                    <div class="portfolio-buttons">
+                        {% if project.link %}<a href="{{ project.link }}" target="_blank">View</a>{% endif %}
+                        {% if project.github %}<a href="{{ project.github }}" target="_blank">Code</a>{% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="cta-section" id="contact">
+        <div class="cta-content">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Let's discuss how I can help bring your ideas to life</p>
+            <div class="contact-options">
+                <a href="mailto:{{ email }}" class="contact-btn">📧 {{ email }}</a>
+                {% if phone %}<a href="tel:{{ phone }}" class="contact-btn">📱 {{ phone }}</a>{% endif %}
+                {% if social.linkedin %}<a href="{{ social.linkedin }}" target="_blank" class="contact-btn">💼 LinkedIn</a>{% endif %}
+            </div>
+        </div>
+    </section>
+
+    <footer class="freelance-footer">
+        <p>© 2024 {{ name }} • Available for hire</p>
+    </footer>
+</body>
+</html>

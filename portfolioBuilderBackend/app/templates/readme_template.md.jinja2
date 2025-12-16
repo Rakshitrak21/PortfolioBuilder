@@ -1,0 +1,32 @@
+# {{ name }}
+
+## {{ title }}
+
+{{ bio }}
+
+### 📧 Contact
+- Email: {{ email }}
+{% if phone %}- Phone: {{ phone }}{% endif %}
+
+### 🔗 Links
+{% if social.github %}- [GitHub]({{ social.github }}){% endif %}
+{% if social.linkedin %}- [LinkedIn]({{ social.linkedin }}){% endif %}
+
+{% if skills %}
+### 🛠️ Skills
+{% for skill in skills %}
+- {{ skill }}
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+### 🚀 Projects
+
+{% for project in projects %}
+#### {{ project.title }}
+{{ project.description }}
+
+{% if project.technologies %}**Tech:** {{ project.technologies | join(', ') }}{% endif %}
+
+{% endfor %}
+{% endif %}

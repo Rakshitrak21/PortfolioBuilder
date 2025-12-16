@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Academic Profile</title>
+</head>
+<body>
+    <nav class="academic-nav">
+        <div class="nav-container">
+            <h1 class="nav-name">{{ name }}, Ph.D.</h1>
+            <ul class="nav-menu">
+                <li><a href="#bio">Biography</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="bio-section" id="bio">
+        <div class="academic-container">
+            <div class="profile-section">
+                {% if profileImage %}<img src="{{ profileImage }}" alt="{{ name }}" class="academic-photo">
+                {% else %}<div class="academic-placeholder">{{ name[0] }}</div>{% endif %}
+            </div>
+            <div class="bio-content">
+                <h1>{{ name }}</h1>
+                <h2>{{ title }}</h2>
+                <p class="bio-text">{{ bio }}</p>
+                {% if skills %}
+                <h3>Research Interests</h3>
+                <ul class="research-interests">
+                    {% for skill in skills %}<li>{{ skill }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    {% if projects %}
+    <section class="publications-section" id="publications">
+        <div class="academic-container">
+            <h2 class="section-title">Publications & Projects</h2>
+            <div class="publications-list">
+                {% for project in projects %}
+                <div class="publication-item">
+                    <h3>{{ project.title }}</h3>
+                    <p class="pub-description">{{ project.description }}</p>
+                    {% if project.technologies %}
+                    <p class="pub-keywords"><strong>Keywords:</strong> {{ project.technologies|join(', ') }}</p>
+                    {% endif %}
+                    {% if project.link or project.github %}
+                    <div class="pub-links">
+                        {% if project.link %}<a href="{{ project.link }}" target="_blank">[PDF]</a>{% endif %}
+                        {% if project.github %}<a href="{{ project.github }}" target="_blank">[Code]</a>{% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if experience %}
+    <section class="experience-section" id="research">
+        <div class="academic-container">
+            <h2 class="section-title">Academic Experience</h2>
+            {% for exp in experience %}
+            <div class="exp-item">
+                <h3>{{ exp.position }}</h3>
+                <h4>{{ exp.company }}</h4>
+                <span class="duration">{{ exp.duration }}</span>
+                <p>{{ exp.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if education %}
+    <section class="education-section">
+        <div class="academic-container">
+            <h2 class="section-title">Education</h2>
+            {% for edu in education %}
+            <div class="edu-item">
+                <h3>{{ edu.degree }}</h3>
+                <p>{{ edu.institution }}</p>
+                <span>{{ edu.duration }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="contact-section" id="contact">
+        <div class="academic-container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-info">
+                <p><strong>Email:</strong> <a href="mailto:{{ email }}">{{ email }}</a></p>
+                {% if location %}<p><strong>Office:</strong> {{ location }}</p>{% endif %}
+                {% if social.linkedin %}<p><strong>LinkedIn:</strong> <a href="{{ social.linkedin }}" target="_blank">Profile</a></p>{% endif %}
+            </div>
+        </div>
+    </section>
+
+    <footer class="academic-footer">
+        <p>©{{ name }} • Last updated: 2024</p>
+    </footer>
+</body>
+</html>

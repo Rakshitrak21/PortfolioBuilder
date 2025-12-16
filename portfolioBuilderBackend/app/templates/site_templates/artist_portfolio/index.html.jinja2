@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Artist</title>
+</head>
+<body>
+    <div class="artist-overlay"></div>
+    
+    <nav class="artist-nav">
+        <h1 class="artist-name">{{ name }}</h1>
+        <div class="nav-links-artist">
+            <a href="#gallery">Gallery</a>
+            <a href="#about">About</a>
+            <a href="#statement">Statement</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="fullscreen-gallery" id="gallery">
+        {% if projects %}
+        <div class="gallery-slider">
+            {% for project in projects %}
+            <div class="artwork-slide">
+                {% if project.image %}
+                <img src="{{ project.image }}" alt="{{ project.title }}">
+                {% else %}
+                <div class="artwork-placeholder">🎨</div>
+                {% endif %}
+                <div class="artwork-info">
+                    <h2>{{ project.title }}</h2>
+                    <p>{{ project.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="about-artist" id="about">
+        <div class="about-grid">
+            <div class="artist-portrait">
+                {% if profileImage %}
+                <img src="{{ profileImage }}" alt="{{ name }}">
+                {% else %}
+                <div class="portrait-placeholder">{{ name[0] }}</div>
+                {% endif %}
+            </div>
+            <div class="artist-bio">
+                <h2>{{ name }}</h2>
+                <h3>{{ title }}</h3>
+                <p>{{ bio }}</p>
+                {% if skills %}
+                <div class="mediums">
+                    <h4>Mediums</h4>
+                    <div class="medium-list">
+                        {% for skill in skills %}
+                        <span>{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    {% if experience %}
+    <section class="exhibitions-section" id="statement">
+        <h2 class="exhibition-title">Exhibitions & Shows</h2>
+        <div class="exhibition-list">
+            {% for exp in experience %}
+            <div class="exhibition-item">
+                <span class="year">{{ exp.duration }}</span>
+                <div class="exhibition-details">
+                    <h3>{{ exp.position }}</h3>
+                    <h4>{{ exp.company }}</h4>
+                    <p>{{ exp.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="contact-artist" id="contact">
+        <div class="contact-wrapper">
+            <h2>Inquiries</h2>
+            <div class="contact-methods">
+                <div class="contact-item">
+                    <span>Email</span>
+                    <a href="mailto:{{ email }}">{{ email }}</a>
+                </div>
+                {% if location %}
+                <div class="contact-item">
+                    <span>Studio</span>
+                    <p>{{ location }}</p>
+                </div>
+                {% endif %}
+                {% if social.instagram %}
+                <div class="contact-item">
+                    <span>Instagram</span>
+                    <a href="{{ social.instagram }}" target="_blank">@{{ name }}</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <footer class="artist-footer">
+        <p>© {{ name }} • All works are copyright protected</p>
+    </footer>
+</body>
+</html>

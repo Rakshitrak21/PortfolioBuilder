@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Executive Profile</title>
+</head>
+<body>
+    <header class="corp-header">
+        <nav class="corp-nav">
+            <div class="logo">{{ name }}</div>
+            <ul class="nav-items">
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="profile-hero" id="profile">
+        <div class="profile-container">
+            <div class="profile-image-wrapper">
+                {% if profileImage %}
+                <img src="{{ profileImage }}" alt="{{ name }}" class="exec-photo">
+                {% else %}
+                <div class="exec-placeholder">{{ name[0] }}</div>
+                {% endif %}
+            </div>
+            <div class="profile-info">
+                <h1 class="exec-name">{{ name }}</h1>
+                <h2 class="exec-title">{{ title }}</h2>
+                <p class="exec-bio">{{ bio }}</p>
+                <div class="profile-actions">
+                    <a href="#contact" class="btn-corp">Get In Touch</a>
+                    <a href="mailto:{{ email }}" class="btn-corp-outline">Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if experience %}
+    <section class="experience-section" id="experience">
+        <div class="container-corp">
+            <h2 class="section-title-corp">Professional Experience</h2>
+            <div class="exp-list">
+                {% for exp in experience %}
+                <div class="exp-item-corp">
+                    <div class="exp-header">
+                        <div>
+                            <h3>{{ exp.position }}</h3>
+                            <h4>{{ exp.company }}</h4>
+                        </div>
+                        <span class="exp-years">{{ exp.duration }}</span>
+                    </div>
+                    <p class="exp-details">{{ exp.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if skills %}
+    <section class="expertise-section" id="achievements">
+        <div class="container-corp">
+            <h2 class="section-title-corp">Areas of Expertise</h2>
+            <div class="expertise-grid">
+                {% for skill in skills %}
+                <div class="expertise-card">{{ skill }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if education %}
+    <section class="education-section">
+        <div class="container-corp">
+            <h2 class="section-title-corp">Education</h2>
+            {% for edu in education %}
+            <div class="edu-item-corp">
+                <h3>{{ edu.degree }}</h3>
+                <p>{{ edu.institution }} • {{ edu.duration }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="contact-section-corp" id="contact">
+        <div class="container-corp">
+            <h2 class="section-title-corp">Contact Information</h2>
+            <div class="contact-cards">
+                <div class="contact-card-corp">
+                    <span>📧</span>
+                    <a href="mailto:{{ email }}">{{ email }}</a>
+                </div>
+                {% if phone %}
+                <div class="contact-card-corp">
+                    <span>📞</span>
+                    <p>{{ phone }}</p>
+                </div>
+                {% endif %}
+                {% if location %}
+                <div class="contact-card-corp">
+                    <span>📍</span>
+                    <p>{{ location }}</p>
+                </div>
+                {% endif %}
+                {% if social.linkedin %}
+                <div class="contact-card-corp">
+                    <span>💼</span>
+                    <a href="{{ social.linkedin }}" target="_blank">LinkedIn</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <footer class="corp-footer">
+        <p>© 2024 {{ name }}. All rights reserved.</p>
+    </footer>
+</body>
+</html>

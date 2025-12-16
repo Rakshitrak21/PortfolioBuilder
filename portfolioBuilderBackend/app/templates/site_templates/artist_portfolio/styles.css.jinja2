@@ -1,0 +1,209 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --primary: {{ primaryColor or '#1a1a1a' }};
+    --bg: {{ backgroundColor or '#f5f5f5' }};
+    --text: {{ textColor or '#2c2c2c' }};
+    --font: {{ fontFamily }}, 'Crimson Text', serif;
+    --accent: {{ accentColor or '#c9ada7' }};
+}
+
+body { font-family: var(--font); background: var(--bg); color: var(--text); }
+
+.artist-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(201,173,167,0.1), rgba(154,140,152,0.1));
+    pointer-events: none; z-index: -1;
+}
+
+.artist-nav {
+    position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.98);
+    padding: 2rem 3rem; display: flex; justify-content: space-between;
+    align-items: center; z-index: 1000; border-bottom: 1px solid #e0e0e0;
+}
+
+.artist-name {
+    font-size: 2rem; font-weight: 300; letter-spacing: 3px;
+    color: var(--primary); font-style: italic;
+}
+
+.nav-links-artist { display: flex; gap: 3rem; }
+.nav-links-artist a {
+    color: var(--text); text-decoration: none; font-size: 1.1rem;
+    font-weight: 300; letter-spacing: 2px; transition: color 0.3s;
+}
+.nav-links-artist a:hover { color: var(--accent); }
+
+.fullscreen-gallery {
+    min-height: 100vh; display: flex; align-items: center;
+    justify-content: center; padding: 6rem 0 0;
+}
+
+.gallery-slider {
+    width: 100%; max-width: 1200px; padding: 0 2rem;
+}
+
+.artwork-slide {
+    position: relative; margin-bottom: 4rem;
+}
+
+.artwork-slide img {
+    width: 100%; height: 70vh; object-fit: cover;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.artwork-placeholder {
+    width: 100%; height: 70vh; background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem;
+}
+
+.artwork-info {
+    text-align: center; padding: 2rem 0;
+}
+
+.artwork-info h2 {
+    font-size: 2.5rem; font-weight: 300; margin-bottom: 1rem;
+    letter-spacing: 2px; font-style: italic;
+}
+
+.artwork-info p {
+    font-size: 1.2rem; max-width: 600px; margin: 0 auto;
+    line-height: 1.8; opacity: 0.8;
+}
+
+.about-artist {
+    padding: 6rem 2rem; background: white;
+}
+
+.about-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 5rem; align-items: center;
+}
+
+.artist-portrait img, .portrait-placeholder {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    box-shadow: 20px 20px 0 var(--accent);
+}
+
+.portrait-placeholder {
+    background: var(--accent); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem; font-weight: 300;
+}
+
+.artist-bio h2 {
+    font-size: 3rem; font-weight: 300; margin-bottom: 0.5rem;
+    letter-spacing: 2px; font-style: italic;
+}
+
+.artist-bio h3 {
+    font-size: 1.5rem; color: var(--accent); margin-bottom: 2rem;
+    font-weight: 300; letter-spacing: 1px;
+}
+
+.artist-bio p {
+    font-size: 1.2rem; line-height: 2; margin-bottom: 2rem;
+}
+
+.mediums h4 {
+    font-size: 1.3rem; margin-bottom: 1rem; font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.medium-list { display: flex; flex-wrap: wrap; gap: 1rem; }
+.medium-list span {
+    padding: 0.5rem 1.5rem; border: 1px solid var(--primary);
+    font-size: 1rem; letter-spacing: 1px;
+}
+
+.exhibitions-section {
+    padding: 6rem 2rem; background: var(--bg);
+}
+
+.exhibition-title {
+    text-align: center; font-size: 3rem; font-weight: 300;
+    margin-bottom: 4rem; letter-spacing: 3px; font-style: italic;
+}
+
+.exhibition-list {
+    max-width: 900px; margin: 0 auto;
+}
+
+.exhibition-item {
+    display: grid; grid-template-columns: 120px 1fr;
+    gap: 3rem; margin-bottom: 3rem; padding-bottom: 3rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.year {
+    font-size: 2rem; font-weight: 300; color: var(--accent);
+    letter-spacing: 2px;
+}
+
+.exhibition-details h3 {
+    font-size: 1.8rem; margin-bottom: 0.3rem; font-weight: 300;
+    font-style: italic;
+}
+
+.exhibition-details h4 {
+    font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem;
+    font-weight: 300;
+}
+
+.exhibition-details p {
+    font-size: 1.1rem; line-height: 1.8;
+}
+
+.contact-artist {
+    padding: 6rem 2rem; background: white;
+}
+
+.contact-wrapper {
+    max-width: 800px; margin: 0 auto; text-align: center;
+}
+
+.contact-wrapper h2 {
+    font-size: 3rem; font-weight: 300; margin-bottom: 3rem;
+    letter-spacing: 3px; font-style: italic;
+}
+
+.contact-methods {
+    display: flex; flex-direction: column; gap: 2rem;
+}
+
+.contact-item {
+    padding: 2rem; border: 1px solid #ddd;
+    transition: all 0.3s;
+}
+
+.contact-item:hover {
+    border-color: var(--accent); transform: translateY(-5px);
+}
+
+.contact-item span {
+    display: block; font-size: 0.9rem; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 0.5rem;
+    color: var(--accent);
+}
+
+.contact-item a {
+    color: var(--primary); text-decoration: none; font-size: 1.2rem;
+}
+
+.contact-item p {
+    font-size: 1.2rem;
+}
+
+.artist-footer {
+    background: var(--primary); color: white; text-align: center;
+    padding: 2rem; font-weight: 300; letter-spacing: 1px;
+}
+
+@media (max-width: 968px) {
+    .about-grid { grid-template-columns: 1fr; text-align: center; }
+    .artist-portrait { max-width: 400px; margin: 0 auto; }
+    .exhibition-item { grid-template-columns: 1fr; gap: 1rem; }
+    .nav-links-artist { display: none; }
+}

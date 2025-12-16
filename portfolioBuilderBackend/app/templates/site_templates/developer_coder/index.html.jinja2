@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Developer</title>
+</head>
+<body>
+    <div class="terminal-bg"></div>
+    
+    <nav class="terminal-nav">
+        <span class="prompt">{{ name }}@portfolio:~$</span>
+        <div class="nav-commands">
+            <a href="#home">./home</a>
+            <a href="#projects">./projects</a>
+            <a href="#skills">./skills</a>
+            <a href="#contact">./contact</a>
+        </div>
+    </nav>
+
+    <section class="terminal-hero" id="home">
+        <div class="code-window">
+            <div class="window-header">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="file-name">about.sh</span>
+            </div>
+            <div class="code-content">
+                <p><span class="keyword">const</span> developer = {</p>
+                <p>  name: <span class="string">"{{ name }}"</span>,</p>
+                <p>  title: <span class="string">"{{ title }}"</span>,</p>
+                <p>  bio: <span class="string">"{{ bio }}"</span>,</p>
+                <p>  email: <span class="string">"{{ email }}"</span></p>
+                <p>};<span class="cursor">_</span></p>
+            </div>
+        </div>
+    </section>
+
+    {% if skills %}
+    <section class="terminal-section" id="skills">
+        <div class="terminal-container">
+            <h2 class="terminal-heading">$ cat skills.txt</h2>
+            <div class="command-output">
+                {% for skill in skills %}
+                <div class="skill-line">
+                    <span class="line-number">{{ loop.index }}</span>
+                    <span class="skill-text">{{ skill }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if projects %}
+    <section class="terminal-section" id="projects">
+        <div class="terminal-container">
+            <h2 class="terminal-heading">$ ls -la ./projects</h2>
+            <div class="project-list">
+                {% for project in projects %}
+                <div class="project-terminal">
+                    <div class="project-header">
+                        <span class="folder-icon">📁</span>
+                        <h3>{{ project.title }}</h3>
+                    </div>
+                    <p class="project-desc">{{ project.description }}</p>
+                    {% if project.technologies %}
+                    <div class="tech-stack">
+                        {% for tech in project.technologies %}
+                        <code>{{ tech }}</code>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <div class="project-links-terminal">
+                        {% if project.link %}<a href="{{ project.link }}" target="_blank">→ demo</a>{% endif %}
+                        {% if project.github %}<a href="{{ project.github }}" target="_blank">→ github</a>{% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if experience %}
+    <section class="terminal-section">
+        <div class="terminal-container">
+            <h2 class="terminal-heading">$ cat experience.log</h2>
+            {% for exp in experience %}
+            <div class="exp-log">
+                <p><span class="log-time">[{{ exp.duration }}]</span> {{ exp.position }} @ {{ exp.company }}</p>
+                <p class="log-desc">{{ exp.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="terminal-section" id="contact">
+        <div class="terminal-container">
+            <h2 class="terminal-heading">$ cat contact.json</h2>
+            <div class="json-output">
+                <p>{</p>
+                <p>  "email": "<a href="mailto:{{ email }}">{{ email }}</a>",</p>
+                {% if phone %}<p>  "phone": "{{ phone }}",</p>{% endif %}
+                {% if location %}<p>  "location": "{{ location }}",</p>{% endif %}
+                {% if social.github %}<p>  "github": "<a href="{{ social.github }}" target="_blank">{{ social.github }}</a>",</p>{% endif %}
+                {% if social.linkedin %}<p>  "linkedin": "<a href="{{ social.linkedin }}" target="_blank">{{ social.linkedin }}</a>"</p>{% endif %}
+                <p>}</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="terminal-footer">
+        <p>{{ name }}@portfolio:~$ █</p>
+    </footer>
+</body>
+</html>

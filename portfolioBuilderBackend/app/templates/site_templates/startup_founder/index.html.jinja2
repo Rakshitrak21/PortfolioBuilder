@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Founder</title>
+</head>
+<body>
+    <div class="geometric-bg"></div>
+    
+    <nav class="startup-nav">
+        <div class="brand">{{ name }}</div>
+        <div class="nav-items">
+            <a href="#vision">Vision</a>
+            <a href="#ventures">Ventures</a>
+            <a href="#impact">Impact</a>
+            <a href="#connect">Connect</a>
+        </div>
+    </nav>
+
+    <section class="startup-hero" id="vision">
+        <h1 class="bold-name">{{ name }}</h1>
+        <h2 class="founder-title">{{ title }}</h2>
+        <p class="vision-statement">{{ bio }}</p>
+        <a href="#connect" class="hero-cta">Let's Build Together</a>
+    </section>
+
+    {% if projects %}
+    <section class="ventures-section" id="ventures">
+        <h2 class="startup-header">Ventures & Products</h2>
+        <div class="ventures-grid">
+            {% for project in projects %}
+            <div class="venture-card">
+                <div class="venture-number">0{{ loop.index }}</div>
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description }}</p>
+                {% if project.technologies %}
+                <div class="tech-list">
+                    {% for tech in project.technologies %}
+                    <span>{{ tech }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if project.link or project.github %}
+                <div class="venture-links">
+                    {% if project.link %}<a href="{{ project.link }}" target="_blank">Visit →</a>{% endif %}
+                    {% if project.github %}<a href="{{ project.github }}" target="_blank">Code →</a>{% endif %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if skills %}
+    <section class="expertise-section">
+        <h2 class="startup-header">Expertise</h2>
+        <div class="expertise-tags">
+            {% for skill in skills %}
+            <div class="expertise-tag">{{ skill }}</div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if experience %}
+    <section class="journey-section" id="impact">
+        <h2 class="startup-header">Journey</h2>
+        <div class="journey-timeline">
+            {% for exp in experience %}
+            <div class="journey-item">
+                <div class="journey-year">{{ exp.duration }}</div>
+                <div class="journey-content">
+                    <h3>{{ exp.position }}</h3>
+                    <h4>{{ exp.company }}</h4>
+                    <p>{{ exp.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="connect-section" id="connect">
+        <div class="connect-content">
+            <h2>Let's Connect</h2>
+            <p>Interested in collaborating or investing?</p>
+            <div class="connect-options">
+                <a href="mailto:{{ email }}" class="connect-link">{{ email }}</a>
+                {% if social.linkedin %}<a href="{{ social.linkedin }}" target="_blank" class="connect-link">LinkedIn</a>{% endif %}
+                {% if social.github %}<a href="{{ social.github }}" target="_blank" class="connect-link">GitHub</a>{% endif %}
+            </div>
+        </div>
+    </section>
+
+    <footer class="startup-footer">
+        <p>{{ name }} • Innovating the Future</p>
+    </footer>
+</body>
+</html>

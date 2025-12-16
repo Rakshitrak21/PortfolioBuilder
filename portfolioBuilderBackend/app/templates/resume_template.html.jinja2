@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #333; }
+        .container { padding: 40px 60px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #2563eb; padding-bottom: 20px; }
+        .name { font-size: 28pt; font-weight: bold; color: #1e40af; margin-bottom: 8px; }
+        .title { font-size: 14pt; color: #3b82f6; margin-bottom: 12px; }
+        .contact { font-size: 10pt; color: #666; }
+        .section { margin-bottom: 25px; }
+        .section-title { font-size: 14pt; font-weight: bold; color: #1e40af; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; margin-bottom: 12px; }
+        .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill { background: #dbeafe; padding: 4px 12px; border-radius: 12px; font-size: 9pt; color: #1e40af; }
+        .item { margin-bottom: 15px; }
+        .item-title { font-weight: bold; color: #1e3a8a; }
+        .item-subtitle { color: #64748b; font-size: 10pt; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="name">{{ name }}</div>
+            <div class="title">{{ title }}</div>
+            <div class="contact">{{ email }} {% if phone %}• {{ phone }}{% endif %}</div>
+        </div>
+
+        {% if bio %}
+        <div class="section">
+            <div class="section-title">Summary</div>
+            <div>{{ bio }}</div>
+        </div>
+        {% endif %}
+
+        {% if skills %}
+        <div class="section">
+            <div class="section-title">Skills</div>
+            <div class="skills">
+                {% for skill in skills %}
+                <span class="skill">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if experience %}
+        <div class="section">
+            <div class="section-title">Experience</div>
+            {% for exp in experience %}
+            <div class="item">
+                <div class="item-title">{{ exp.position }}</div>
+                <div class="item-subtitle">{{ exp.company }} • {{ exp.duration }}</div>
+                <div>{{ exp.description }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if education %}
+        <div class="section">
+            <div class="section-title">Education</div>
+            {% for edu in education %}
+            <div class="item">
+                <div class="item-title">{{ edu.degree }}</div>
+                <div class="item-subtitle">{{ edu.institution }} • {{ edu.duration }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

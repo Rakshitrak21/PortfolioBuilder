@@ -1,0 +1,12 @@
+{
+    "name": "Photographer",
+    "description": "Image-first portfolio with stunning fullscreen galleries",
+    "category": "Creative",
+    "preview_image": "preview.jpg",
+    "features": [
+        "Responsive",
+        "Lightbox Gallery",
+        "Grid Layout",
+        "Image Focused"
+    ]
+}

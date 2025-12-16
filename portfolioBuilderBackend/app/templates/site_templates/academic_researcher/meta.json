@@ -1,0 +1,12 @@
+{
+    "name": "Academic Researcher",
+    "description": "Scholarly design focused on publications and research",
+    "category": "Academic",
+    "preview_image": "preview.jpg",
+    "features": [
+        "Responsive",
+        "Publication List",
+        "Research Areas",
+        "Professional Typography"
+    ]
+}

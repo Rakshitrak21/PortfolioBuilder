@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Photography Portfolio</title>
+</head>
+<body>
+    <nav class="minimal-nav">
+        <div class="nav-name">{{ name }}</div>
+        <div class="nav-links">
+            <a href="#gallery">Gallery</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="fullscreen-hero">
+        {% if profileImage %}
+        <img src="{{ profileImage }}" alt="{{ name }}" class="hero-bg">
+        {% else %}
+        <div class="hero-gradient"></div>
+        {% endif %}
+        <div class="hero-overlay">
+            <h1 class="photo-title">{{ name }}</h1>
+            <p class="photo-subtitle">{{ title }}</p>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <h2>About</h2>
+            <p class="about-bio">{{ bio }}</p>
+            {% if skills %}
+            <div class="specialties">
+                {% for skill in skills %}
+                <span class="specialty-tag">{{ skill }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    {% if projects %}
+    <section class="gallery-section" id="gallery">
+        <h2 class="gallery-heading">Portfolio</h2>
+        <div class="photo-grid">
+            {% for project in projects %}
+            <div class="photo-item">
+                {% if project.image %}
+                <img src="{{ project.image }}" alt="{{ project.title }}">
+                {% else %}
+                <div class="photo-placeholder">📷</div>
+                {% endif %}
+                <div class="photo-caption">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="contact-minimal" id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-details">
+            <a href="mailto:{{ email }}" class="contact-link">{{ email }}</a>
+            {% if phone %}<p>{{ phone }}</p>{% endif %}
+            {% if location %}<p>{{ location }}</p>{% endif %}
+            <div class="social-links">
+                {% if social.instagram %}<a href="{{ social.instagram }}" target="_blank">Instagram</a>{% endif %}
+                {% if social.linkedin %}<a href="{{ social.linkedin }}" target="_blank">LinkedIn</a>{% endif %}
+            </div>
+        </div>
+    </section>
+
+    <footer class="minimal-footer">
+        <p>© 2024 {{ name }} Photography</p>
+    </footer>
+</body>
+</html>

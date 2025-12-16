@@ -1,0 +1,12 @@
+{
+    "name": "Freelancer",
+    "description": "Dynamic colorful design for freelance professionals",
+    "category": "Business",
+    "preview_image": "preview.jpg",
+    "features": [
+        "Responsive",
+        "Service Cards",
+        "Testimonials",
+        "CTA Focused"
+    ]
+}

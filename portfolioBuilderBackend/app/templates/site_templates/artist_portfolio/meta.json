@@ -1,0 +1,12 @@
+{
+    "name": "Artist Portfolio",
+    "description": "Creative gallery-focused design for visual artists",
+    "category": "Creative",
+    "preview_image": "preview.jpg",
+    "features": [
+        "Responsive",
+        "Full-Screen Gallery",
+        "Exhibition History",
+        "Creative Typography"
+    ]
+}

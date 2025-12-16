@@ -1,0 +1,7 @@
+{
+  "name": "Creative Designer",
+  "description": "Vibrant artistic portfolio with bold colors and asymmetric layout",
+  "category": "Creative",
+  "preview_image": "preview.jpg",
+  "features": ["Responsive", "Animations", "Masonry Grid", "Color Blocks"]
+}

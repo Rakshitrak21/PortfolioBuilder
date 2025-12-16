@@ -1,0 +1,12 @@
+{
+    "name": "Developer Coder",
+    "description": "Terminal-inspired dark theme for software developers",
+    "category": "Technology",
+    "preview_image": "preview.jpg",
+    "features": [
+        "Dark Theme",
+        "Code Aesthetic",
+        "Monospace Typography",
+        "Terminal Style"
+    ]
+}
